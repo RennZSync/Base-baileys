@@ -3,17 +3,17 @@ import chalk from 'chalk';
 import { fileURLToPath } from 'url';
 
 // Nomor buat pairing code login
-global.pairingNumber = '6285378997479';
+global.pairingNumber = '628xxxxxxxxxxx';
 
-// Custom pairing code (opsional). Harus 8 karakter alfanumerik, contoh: 'RENZBOT1'.
+// Custom pairing code (opsional). Harus 8 karakter alfanumerik, contoh: 'RENZSYNC'.
 // Kosongin ('') kalau mau pairing code random dari WhatsApp (default).
-global.customPairingCode = '';
+global.customPairingCode = 'RENZSYNC';
 
 // Owner bot: [nomor, nama, isDeveloper]
-global.owner = [['6285378997479', 'RennZz', true]];
+global.owner = [['628xxxxxxxxxx', 'RennZSync', true]];
 
-global.namebot = 'RennZ Bot';
-global.author = 'RennZz-Dev';
+global.namebot = 'Lynna AI';
+global.author = 'RennZSync';
 
 global.wait = 'Loading...';
 global.eror = 'Terjadi Kesalahan...';
