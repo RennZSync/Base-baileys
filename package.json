@@ -1,0 +1,47 @@
+{
+  "name": "renz-base-bot",
+  "version": "3.0.0",
+  "description": "Base WhatsApp bot built on @rennzsync/baileys v10.10.5-rz03",
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "check": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "@cacheable/node-cache": "^1.7.6",
+    "@rennzsync/baileys": "10.10.5-rz03",
+    "adm-zip": "^0.5.16",
+    "async-mutex": "^0.5.0",
+    "awesome-phonenumber": "^7.8.0",
+    "axios": "^1.22.0",
+    "axios-cookiejar-support": "^5.0.5",
+    "better-sqlite3": "^12.11.1",
+    "chalk": "^5.6.2",
+    "cheerio": "^1.2.0",
+    "crypto-js": "^4.2.0",
+    "file-type": "^19.6.0",
+    "fluent-ffmpeg": "^2.1.3",
+    "form-data": "^4.0.7",
+    "image-size": "^1.2.1",
+    "jszip": "^3.10.2",
+    "lru-cache": "^11.6.0",
+    "node-fetch": "^2.7.0",
+    "node-webpmux": "^3.2.1",
+    "pino": "^9.14.0",
+    "qs": "^6.17.2",
+    "sharp": "^0.33.5",
+    "syntax-error": "^1.4.0",
+    "tough-cookie": "^4.1.4"
+  },
+  "optionalDependencies": {
+    "ffmpeg-static": "^5.2.0"
+  },
+  "allowScripts": {
+    "better-sqlite3": true,
+    "sharp": true
+  }
+}
