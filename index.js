@@ -1,4 +1,4 @@
-console.log('🍃 Starting RennZ Bot...');
+console.log('🍃 Starting BaseBot...');
 
 import { Worker } from 'worker_threads';
 import { join, dirname } from 'path';

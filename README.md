@@ -1,9 +1,25 @@
-# RennZ Base Bot — v3.0.0
+# BaseBot — v3.1.0
 
-Base WhatsApp bot pakai `@rennzsync/baileys` **v10.10.5-rz03**, dengan plugin
+Base WhatsApp bot pakai `@rennzsync/baileys` **v10.10.5-rz12**, dengan plugin
 dari repo `RennZSync/plugins` sudah digabung dan disesuaikan.
+Dulu bernama Base-baileys / RennZ Base Bot, sekarang **BaseBot**.
+By RennZSync & Lynna.
 
 Node.js 20 ke atas (dites di Node 20.20.2).
+
+## Yang berubah di v3.1.0
+
+- Rename proyek: **Base-baileys → BaseBot** (package `basebot`, nama bot
+  default `BaseBot`, banner start BaseBot).
+- Dependency `@rennzsync/baileys` naik dari `10.10.5-rz03` ke
+  **`10.10.5-rz12`**: registry typename GenAI hasil bedah APK WA 2.27.1.71,
+  helper wa-features, perbaikan ketahanan VoIP (timeout/retry/engine
+  rebuild), group call peserta eksplisit ala zapo + bare-ack grace +
+  fallback call link otomatis.
+- Plugin baru `plugins/group-callplaygc.js`: `.callplaygc` putar audio di
+  voice call grup (reply audio/URL), `.callstopgc` stop. Butuh
+  `node-datachannel` (sudah ditambah ke dependencies) + `ffmpeg` di PATH.
+  Restart bot setelah update lib, jangan cuma hot-reload plugin.
 
 ## Yang berubah di v3.0.0
 
@@ -81,7 +97,7 @@ Bot beneran jalan di `main.js`.
 │   ├── ui/                a2ui (+ MessageBuilder kompat)
 │   ├── scraper/           29 scraper (tiktok, spotify, ig, yt, dll)
 │   └── store/             penyimpanan pesan
-└── plugins/               57 plugin (main, owner, info, search, sticker, tools, dll)
+└── plugins/               58 plugin (main, owner, info, search, sticker, tools, dll)
 ```
 
 ## Plugin dari repo `plugins`

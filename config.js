@@ -12,7 +12,7 @@ global.customPairingCode = 'RENZSYNC';
 // Owner bot: [nomor, nama, isDeveloper]
 global.owner = [['628xxxxxxxxxx', 'RennZSync', true]];
 
-global.namebot = 'Lynna AI';
+global.namebot = 'BaseBot';
 global.author = 'RennZSync';
 
 global.wait = 'Loading...';
