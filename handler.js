@@ -37,6 +37,17 @@ export async function handler(chatUpdate) {
 		const isBotAdmin = bot?.admin || false;
 
 		const ___dirname = path.join(path.dirname(fileURLToPath(import.meta.url)), './plugins');
+		const hookExtra = { conn: this, participants, groupMetadata, user, bot, isOwner, isROwner, isAdmin, isBotAdmin, chatUpdate };
+		for (let name in global.plugins) {
+			let plugin = global.plugins[name];
+			if (!plugin || plugin.disabled || typeof plugin !== 'function') continue;
+			try {
+				if (typeof plugin.all === 'function') await plugin.all.call(this, m, hookExtra);
+				if (typeof plugin.before === 'function' && await plugin.before.call(this, m, hookExtra)) return;
+			} catch (e) {
+				console.error(e);
+			}
+		}
 
 		for (let name in global.plugins) {
 			let plugin = global.plugins[name];

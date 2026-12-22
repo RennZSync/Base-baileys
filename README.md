@@ -1,11 +1,43 @@
-# BaseBot — v3.1.0
+# BaseBot — v3.3.0
 
-Base WhatsApp bot pakai `@rennzsync/baileys` **v10.10.5-rz12**, dengan plugin
+Base WhatsApp bot pakai `@rennzsync/baileys` **v10.10.5-rz20** (GitHub, belum publish npm), dengan plugin
 dari repo `RennZSync/plugins` sudah digabung dan disesuaikan.
 Dulu bernama Base-baileys / RennZ Base Bot, sekarang **BaseBot**.
 By RennZSync & Lynna.
 
 Node.js 20 ke atas (dites di Node 20.20.2).
+
+## Yang berubah di v3.3.0
+
+- Dependency `@rennzsync/baileys` naik ke rz20 dari GitHub
+  (`github:RennZSync/baileys`), karena rz20 belum publish npm.
+- `lib/wa.js`: helper tipis fitur rz20 (newsletter text/media/fetch/viewed,
+  sound sticker shape, gif sticker, bulk favorite, location request,
+  scheduled send lokal, username key 6, tema 2027, Button, AIRich,
+  account status), dipasang ke socket lewat `attachWa` di `main.js`
+  (`conn.wa`, ikut socket baru setelah reconnect).
+- `handler.js` sekarang menjalankan `plugin.all` dan `plugin.before`
+  (ghwatch, audiosticker, quoted newsletter/status jadi benar-benar jalan).
+- Plugin contoh `plugins/tools-wa.js`: `.locreq`, `.jadwal`, `.usernamekey`,
+  `.tema2027`, `.button`, `.rich`, `.chtext`, `.chmedia`, `.chfetch`,
+  `.chviewed`, `.cekakun`, `.soundsticker`, `.gifsticker`, `.favsticker`.
+  Isi `global.newsletterChannel` di `config.js` kalau mau channel default.
+- Plugin owner: ghwatch, isbot, updatebaileys, teswa.
+- Belum terverifikasi render/server WA asli: bulk favorite sync, tema 2027
+  (baru preset), A2UI di sebagian klien. Scheduled send timer lokal bot.
+- Sengaja tidak dimasukkan: fitur berisiko/server-only (call screening,
+  calendar call plugin, channel insights, eSIM, third-party groups,
+  fake ad attribution, spam/canonical registration).
+
+## Yang berubah di v3.2.0
+
+- Fitur baru react-delete: react 🗑️ ke pesan bot = pesan bot itu dihapus
+  (revoke). Helper-nya di `lib/react-delete.js`, dipasang otomatis dari
+  `main.js` (ikut socket baru setelah reconnect), command owner
+  `.reactdelete [status|on|off|owner|all]`. Default mode `owner` (hanya
+  owner yang bisa), atur permanen di `config.js` -> `global.reactDelete`.
+  Hanya pesan milik bot sendiri yang dihapus.
+- Tes mock: `node scripts/test-react-delete.mjs` (10/10).
 
 ## Yang berubah di v3.1.0
 
@@ -66,6 +98,7 @@ Edit `config.js`:
 | `global.prefix` | default `/^[./!#]/` |
 | `global.loginMethod` | `'pairing'` (default) atau `'qr'` |
 | `global.antibug` | setelan AnchorGuard, default `enabled: false` |
+| `global.reactDelete` | react 🗑️ hapus pesan bot, default `{ enabled: true, mode: 'owner' }` |
 | `global.tgToken` | token bot Telegram, hanya kalau pakai `sticker-telestick` |
 
 ## Jalanin
@@ -97,7 +130,7 @@ Bot beneran jalan di `main.js`.
 │   ├── ui/                a2ui (+ MessageBuilder kompat)
 │   ├── scraper/           29 scraper (tiktok, spotify, ig, yt, dll)
 │   └── store/             penyimpanan pesan
-└── plugins/               58 plugin (main, owner, info, search, sticker, tools, dll)
+└── plugins/               59 plugin (main, owner, info, search, sticker, tools, dll)
 ```
 
 ## Plugin dari repo `plugins`

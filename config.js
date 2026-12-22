@@ -29,7 +29,13 @@ watchFile(file, () => {
 	import(`${file}?update=${Date.now()}`);
 });
 
+// React 🗑️ ke pesan bot = pesan bot dihapus (lib/react-delete.js).
+// mode 'owner': hanya owner yang bisa. mode 'all': siapa pun bisa.
+global.reactDelete = { enabled: true, mode: 'owner', emojis: ['🗑️'] };
+
 // Pengaturan tambahan yang dipakai sebagian plugin
 global.antibug = { enabled: false, deleteMode: 'auto', guardOutgoing: false, blockOnBug: false, notifyOwner: true };
 global.loginMethod = global.loginMethod || 'pairing';
 global.tgToken = global.tgToken || '';
+
+global.newsletterChannel = '';

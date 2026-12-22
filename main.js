@@ -18,6 +18,8 @@ import fs from 'fs';
 import { format } from 'util';
 import { parentPort } from 'worker_threads';
 import { makeWASocket, protoType, serialize } from './lib/simple.js';
+import { attachReactionDelete } from './lib/react-delete.js';
+import { attachWa } from './lib/wa.js';
 import chalk from 'chalk';
 import pino from 'pino';
 import Database from 'better-sqlite3';
@@ -105,7 +107,7 @@ const connectionOptions = {
 	cachedGroupMetadata: (jid) => conn.chats[jid],
 };
 
-global.conn = makeWASocket(connectionOptions);
+global.conn = attachWa(makeWASocket(connectionOptions));
 
 if (!conn.authState.creds.registered && global.loginMethod !== 'qr') {
 	console.log(chalk.bgWhite(chalk.blue('Generating pairing code...')));
@@ -190,7 +192,7 @@ global.reloadHandler = async function (restartConn) {
 			global.conn.ws.close();
 		} catch {}
 		conn.ev.removeAllListeners();
-		global.conn = makeWASocket(connectionOptions);
+		global.conn = attachWa(makeWASocket(connectionOptions));
 		isInit = true;
 	}
 
@@ -205,6 +207,9 @@ global.reloadHandler = async function (restartConn) {
 	conn.credsUpdate = saveCreds.bind(global.conn);
 
 	conn.ev.on('messages.upsert', conn.handler);
+	// React 🗑️ ke pesan bot = hapus pesan bot (config: global.reactDelete).
+	// Dipasang di sini supaya ikut socket baru setelah reconnect.
+	attachReactionDelete(global.conn);
 	conn.ev.on('connection.update', conn.connectionUpdate);
 	conn.ev.on('creds.update', conn.credsUpdate);
 

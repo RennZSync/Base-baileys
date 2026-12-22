@@ -1,7 +1,7 @@
 {
   "name": "basebot",
-  "version": "3.1.0",
-  "description": "BaseBot \u2014 Base WhatsApp bot built on @rennzsync/baileys v10.10.5-rz12 by RennZSync & Lynna",
+  "version": "3.3.0",
+  "description": "BaseBot \u2014 Base WhatsApp bot built on @rennzsync/baileys v10.10.5-rz20 by RennZSync & Lynna",
   "type": "module",
   "main": "index.js",
   "engines": {
@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@cacheable/node-cache": "^1.7.6",
-    "@rennzsync/baileys": "10.10.5-rz12",
+    "@rennzsync/baileys": "github:RennZSync/baileys",
     "adm-zip": "^0.5.16",
     "async-mutex": "^0.5.0",
     "awesome-phonenumber": "^7.8.0",
