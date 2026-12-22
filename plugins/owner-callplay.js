@@ -1,15 +1,3 @@
-// Plugin owner: putar lagu di call WhatsApp (chat pribadi atau grup lewat call link).
-// Butuh @rennzsync/baileys >= 10.10.5-rz02, node-datachannel, dan ffmpeg.
-//
-//   .callplay judul lagu            bot menelepon kamu (pengirim perintah), lalu memutar lagu
-//   .callplay judul | 628xxx        menelepon nomor lain
-//   (reply audio/video) .callplay   putar audio yang di-reply
-//   .callgrup judul lagu            di grup: bot membuat call link, kirim ke grup, lalu gabung
-//   .calljoin <link call> | judul   bot gabung ke link call buatan HP, lalu memutar
-//   .calldiag 628xxx                cek kenapa call gagal "No devices could be keyed" (perangkat & sesi enkripsi)
-//   .calllog                        tampilkan log ICE/UDP terakhir dari node-datachannel
-//   .calludp                        tes apakah server panel bisa kirim/terima UDP (dibutuhkan relay media call)
-//   .callstop                       hentikan call
 import axios from 'axios'
 import dgram from 'dgram'
 import crypto from 'crypto'
@@ -28,20 +16,16 @@ import {
 
 if (!process.env.FFMPEG_PATH) { try { process.env.FFMPEG_PATH = (await import('ffmpeg-static')).default } catch {} }
 
-const WAIT_ACTIVE_MS = 90000   // tunggu call aktif
-const JOIN_TRY_MS = 25000      // batas satu kali percobaan gabung link
+const WAIT_ACTIVE_MS = 90000
+const JOIN_TRY_MS = 25000
 const JOIN_TRIES = 3
 const MAX_AUDIO_BYTES = 40 * 1024 * 1024
 const sleep = ms => new Promise(r => setTimeout(r, ms))
-
-// disimpan di global supaya tidak dobel saat plugin di-reload
 const managers = global.callManagersV3 || (global.callManagersV3 = new WeakMap())
 const sessions = global.callSessions || (global.callSessions = new Map())
 
 let relayInfo = 'dialer belum dipanggil'
 let lastRelay = null
-
-// log internal node-datachannel (ICE/UDP), disimpan di memori untuk pesan gagal
 const iceLog = global.iceLogLines || (global.iceLogLines = [])
 async function initIceLog() {
   if (global.iceLogReady) return
@@ -97,7 +81,7 @@ const getManager = conn => {
   if (!managers.has(conn)) {
     const props = {
       logger: { value: voipLogger },
-      // tangkap error asli saat mesin call mengenkripsi kunci
+
       onUnexpectedError: {
         value: (err, context) => {
           note(`${context}: ${err?.message || err}`)
@@ -105,7 +89,7 @@ const getManager = conn => {
           return conn.onUnexpectedError?.(err, context)
         }
       },
-      // catat setiap percobaan enkripsi untuk perangkat tujuan
+
       signalRepository: {
         value: new Proxy(conn.signalRepository, {
           get(target, key) {
@@ -115,7 +99,7 @@ const getManager = conn => {
             }
             return async arg => {
               try {
-                // mesin call memberi Uint8Array, libsignal butuh Buffer
+
                 const r = await value.call(target, { ...arg, data: Buffer.from(arg.data) })
                 note(`enc ${arg?.jid}: ok ${r?.type}`)
                 return r
@@ -128,7 +112,7 @@ const getManager = conn => {
         })
       }
     }
-    // VoIP mengecek status koneksi lewat sock.getStatus()
+
     if (typeof conn.getStatus !== 'function') {
       props.getStatus = { value: () => (conn.ws?.isOpen ? 'open' : 'close') }
     }
@@ -154,8 +138,6 @@ async function stop(chat) {
   try { if (s.source?.cleanup) await s.source.cleanup() } catch {}
   return true
 }
-
-// kirim paket STUN lewat UDP; kalau ada balasan berarti UDP keluar-masuk jalan
 function stunProbe(host, port, timeout = 4000) {
   return new Promise(resolve => {
     const socket = dgram.createSocket('udp4')
@@ -175,8 +157,6 @@ function stunProbe(host, port, timeout = 4000) {
     socket.send(request, port, host, e => { if (e) finish({ ok: false, error: e.message }) })
   })
 }
-
-// ---- cek STUN ber-kredensial langsung ke relay (meniru cek konektivitas ICE) ----
 const CRC_TABLE = (() => {
   const table = new Uint32Array(256)
   for (let i = 0; i < 256; i++) {
@@ -262,8 +242,6 @@ function probeRelay(endpoint, timeout = 6000) {
 const describeProbe = r => r.error && !r.type
   ? `GAGAL ${r.error}`
   : `balasan 0x${r.type.toString(16)} (${r.ms} ms)${r.mapped ? ` alamat-publik=${r.mapped}` : ''}${r.error ? ` kode-error=${r.error}` : ''}`
-
-// cari lagu lewat scraper bot lalu ubah jadi sumber audio call
 async function audioFromQuery(query) {
   const result = await ytmp3(query)
   const url = result?.download?.downloadUrl
@@ -277,8 +255,6 @@ async function audioFromQuery(query) {
   const title = result.download.title || result.video?.title || query
   return bufferToPcmAudioSource(Buffer.from(res.data), 'audio/mpeg', title)
 }
-
-// gabung call link, coba ulang kalau server tidak menjawab atau link ditutup
 async function joinLink(calls, url) {
   let lastError
   for (let i = 1; i <= JOIN_TRIES; i++) {
@@ -299,8 +275,6 @@ async function joinLink(calls, url) {
   }
   throw lastError
 }
-
-// kalau bot jadi admin call link, izinkan semua yang menunggu
 function autoAdmit(call) {
   call.on('waitingRoom', async room => {
     if (!room?.isAdmin) return
@@ -348,7 +322,7 @@ let handler = async (m, { conn, text = '', usedPrefix = '.', command = '' }) => 
       const mapping = conn.signalRepository?.lidMapping
       const lid = await mapping?.getLIDForPN?.(jid).catch(() => null)
       out.push(`LID: ${lid || 'belum ada di cache'}`)
-      // mesin call memakai LID kalau ada, jadi uji dua-duanya
+
       const sets = [['PN', jid]]
       if (lid) sets.push(['LID', lid])
       for (const [label, user] of sets) {
@@ -375,13 +349,11 @@ let handler = async (m, { conn, text = '', usedPrefix = '.', command = '' }) => 
     return m.reply(out.join('\n'))
   }
   if (sessions.size) return m.reply(`Masih ada call. Ketik ${usedPrefix}callstop dulu.`)
-
-  // pisahkan link (khusus calljoin) dari judul lagu
   let query = String(text || '').trim()
   let linkUrl = null
   let callTarget = m.sender
   if (cmd === 'callplay' || cmd === 'callgrup') {
-    // "judul | 628xxx" -> nomor tujuan opsional
+
     const [titlePart = '', ...targetParts] = query.split('|')
     query = titlePart.trim()
     const digits = targetParts.join('|').replace(/\D/g, '')
@@ -406,7 +378,7 @@ let handler = async (m, { conn, text = '', usedPrefix = '.', command = '' }) => 
   note(`handler=${typeof conn.setCallStanzaHandler}`)
 
   try {
-    // 1) siapkan audio
+
     if (query) {
       await m.reply(`Mencari "${query}"...`)
       session.source = await audioFromQuery(query)
@@ -418,8 +390,6 @@ let handler = async (m, { conn, text = '', usedPrefix = '.', command = '' }) => 
       return m.reply(`Tulis judul lagu atau reply audio/video.\nContoh: ${usedPrefix}${cmd} Semenjana`)
     }
     await m.reply(`Audio siap: ${session.source.label}\nMenyambungkan call...`)
-
-    // 2) buat atau gabung call
     resetRelayTrace(getManager(conn))
     const calls = getManager(conn)
     let viaLink = false
@@ -427,13 +397,13 @@ let handler = async (m, { conn, text = '', usedPrefix = '.', command = '' }) => 
     if (linkUrl) {
       session.call = await joinLink(calls, linkUrl)
     } else if (cmd === 'callgrup') {
-      // di grup pakai call link: bagikan link dulu, baru bot gabung
+
       const link = await calls.createCallLink('audio')
       await m.reply(`Gabung call lewat link ini:\n${link.url}`)
       viaLink = true
       session.call = await joinLink(calls, link.url)
     } else {
-      // telepon langsung ke pengirim perintah (atau nomor yang ditulis), baik dari chat pribadi maupun grup
+
       await m.reply(`Menelepon ${callTarget.split('@')[0]}... angkat teleponnya (maks ${WAIT_ACTIVE_MS / 1000} detik).`)
       session.call = await calls.place(callTarget)
     }
@@ -444,8 +414,6 @@ let handler = async (m, { conn, text = '', usedPrefix = '.', command = '' }) => 
     call.on('stateChange', (_, to) => {
       if (to.status === CallStatus.Ended && sessions.get(m.chat) === session) stop(m.chat)
     })
-
-    // untuk link buatan bot, tunggu ada yang gabung dulu
     const joined = viaLink
       ? new Promise((resolve, reject) => {
           session.timer = setTimeout(() => reject(new Error('Tidak ada yang gabung')), WAIT_ACTIVE_MS)
@@ -457,13 +425,11 @@ let handler = async (m, { conn, text = '', usedPrefix = '.', command = '' }) => 
       : null
 
     await Promise.all([waitForCallActive(call, WAIT_ACTIVE_MS), joined])
-
-    // 3) putar audio
     playAudioOnCall(call, session.source, err => {
       console.error('[callplay] audio', err)
       m.reply(`Audio berhenti: ${err?.message || err}`).catch(() => {})
     })
-    session.source = null // cleanup dipegang oleh player
+    session.source = null
     await m.reply(`Memutar di call. Ketik ${usedPrefix}callstop untuk berhenti.`)
   } catch (e) {
     console.error('[callplay]', e)
