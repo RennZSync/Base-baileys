@@ -1,0 +1,59 @@
+# Migrasi fitur RYO YAMADA MD ke BaseBot
+
+Sumber: https://github.com/himanackerman/RYO-YAMADA-MD- (Hilman), lisensi
+GPL-3.0-or-later, dicek 2026-12-26 di commit `74d7552`. Kredit sumber
+dipertahankan di dokumen ini. Plugin yang masuk ditulis ulang bersih
+mengikuti struktur BaseBot, bukan copy mentah, supaya tidak membawa
+secret, dependency berat, atau API pihak ketiga yang belum jelas.
+
+## Audit sumber
+
+- 641 plugin di 27 kategori: rpg 88, owner 72, tools 63, game 41,
+  downloader 40, ai 39, group 36, maker 35, fun 30, sticker 28,
+  anu 24, internet 20, anime 15, info 15, main 14, search 12,
+  stalk 12, random 11, quotes 9, image 7, panel 6, sound 6,
+  voice 5, audio 4, nsfw 3, quran 3, store 3.
+- Baileys sumber: `baileys ^7.2.4` + `baileys-voip`. BaseBot sudah
+  pakai `@rennzsync/baileys` rz20 dari GitHub (`github:RennZSync/baileys`),
+  jadi import `baileys` di plugin sumber diganti `@rennzsync/baileys`
+  saat migrasi, dan helper rz20 dipakai bila ada.
+- Dependency sumber yang belum ada di BaseBot antara lain
+  `@bochilteam/scraper`, `@zenaveline/scraper`, `@napi-rs/canvas`,
+  `brat-canvas`, `moment-timezone`, `similarity`, `yt-search`,
+  `bing-translate-api`, `pdfkit`, `mongoose`, `lowdb`. Tidak
+  ditambahkan membabi buta; per batch dinilai perlu atau bisa
+  diganti bawaan Node / yang sudah ada.
+- Ada file dengan pola secret-like (api key/token tertanam) di
+  downloader/info/owner sumber. Itu tidak ikut; fitur sejenis
+  hanya masuk dengan key milik sendiri lewat `.env`.
+- Kategori nsfw, spamtag, dan fitur bug/crash/ban orang tidak
+  dimigrasi.
+
+## Perbedaan struktur
+
+- Sumber: `plugins/<kategori>/<nama>.js`, import lib `../../lib/...`.
+- BaseBot: `plugins/<kategori>-<nama>.js` datar, loader membaca
+  folder `plugins/` saja. Nama file hasil migrasi mengikuti pola
+  BaseBot, tag kategori tetap di `handler.tags`.
+- Handler BaseBot: `plugin.all`/`plugin.before` dipanggil dengan
+  `this = conn`, extra berisi conn/args/text/command/usedPrefix/
+  isOwner/isAdmin/isBotAdmin. Field `owner/group/admin/botAdmin/
+  private` dihormati handler.
+
+## Rencana batch
+
+1. Fun/quotes mandiri tanpa API dan tanpa dependency baru. (jalan)
+2. Tools teks/converter mandiri, lalu info/search yang API-nya jelas.
+3. Downloader per platform, satu-satu, scraper ditulis di
+   `lib/scraper/` BaseBot.
+4. Sticker/maker dengan sharp/ffmpeg yang sudah ada.
+5. Game dengan state terbatas, lalu RPG (butuh skema database
+   BaseBot, jangan bawa database sumber).
+6. Group/owner yang aman, AI dengan key sendiri, anime/internet.
+7. Panel/store/voice terakhir, dinilai per fitur.
+
+## Sudah masuk
+
+Batch 1 (2026-12-26): `fun-apakah.js` (apakah/bisakah/benarkah),
+`fun-kerangajaib.js`, `fun-alay.js`, `quotes-pantun.js` (pantun
+lokal, bukan fetch JSON pihak ketiga seperti sumber).
