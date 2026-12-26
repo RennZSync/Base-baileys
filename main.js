@@ -95,7 +95,7 @@ const connectionOptions = {
 	},
 	version,
 	logger: pino({ level: 'silent' }),
-	browser: Browsers.ubuntu('Chrome'),
+	browser: global.pairingPlatform === 'android' ? ['Android', 'Chrome', '1.0.0'] : Browsers.ubuntu('Chrome'),
 	generateHighQualityLinkPreview: true,
 	syncFullHistory: false,
 	shouldSyncHistoryMessage: () => false,
@@ -221,8 +221,18 @@ const pluginFolder = join(__dirname, 'plugins');
 const pluginFilter = (filename) => /\.js$/.test(filename);
 global.plugins = {};
 
+function getPluginFiles(dir = pluginFolder, base = pluginFolder) {
+	let out = [];
+	for (let entry of fs.readdirSync(dir, { withFileTypes: true })) {
+		let full = join(dir, entry.name);
+		if (entry.isDirectory()) out = out.concat(getPluginFiles(full, base));
+		else if (pluginFilter(entry.name)) out.push(full.slice(base.length + 1).split(path.sep).join('/'));
+	}
+	return out;
+}
+
 async function filesInit() {
-	for (let filename of fs.readdirSync(pluginFolder).filter(pluginFilter)) {
+	for (let filename of getPluginFiles()) {
 		try {
 			let file = global.__filename(join(pluginFolder, filename));
 			const module = await import(file);
@@ -237,6 +247,8 @@ await filesInit();
 console.log(chalk.blue(`✓ ${Object.keys(global.plugins).length} plugin ke-load.`));
 
 global.reload = async (_ev, filename) => {
+	if (!filename) return;
+	filename = filename.split(path.sep).join('/');
 	if (!pluginFilter(filename)) return;
 	let dir = global.__filename(join(pluginFolder, filename), true);
 	if (filename in global.plugins) {
@@ -256,7 +268,7 @@ global.reload = async (_ev, filename) => {
 		global.plugins = Object.fromEntries(Object.entries(global.plugins).sort(([a], [b]) => a.localeCompare(b)));
 	}
 };
-fs.watch(pluginFolder, global.reload);
+fs.watch(pluginFolder, { recursive: true }, global.reload);
 
 await global.reloadHandler();
 

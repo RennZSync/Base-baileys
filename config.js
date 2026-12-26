@@ -39,3 +39,5 @@ global.loginMethod = global.loginMethod || 'pairing';
 global.tgToken = global.tgToken || '';
 
 global.newsletterChannel = '';
+
+global.pairingPlatform = 'linux';

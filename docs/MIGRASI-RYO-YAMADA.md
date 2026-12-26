@@ -57,3 +57,11 @@ secret, dependency berat, atau API pihak ketiga yang belum jelas.
 Batch 1 (2026-12-26): `fun-apakah.js` (apakah/bisakah/benarkah),
 `fun-kerangajaib.js`, `fun-alay.js`, `quotes-pantun.js` (pantun
 lokal, bukan fetch JSON pihak ketiga seperti sumber).
+
+Batch 2 (2026-12-26): loader rekursif subfolder `plugins/<kategori>/`
+(pola getPluginFiles + fs.watch recursive), LICENSE GPL-3.0-or-later +
+NOTICE kredit Hilman, pairing platform config (android/linux).
+55 plugin baru ditulis ulang bersih: tools 16, fun 5, quotes 6,
+game 20, random 8. Total plugin BaseBot 124. Sisa migrasi dari 641
+sumber: sekitar 582 fitur (termasuk yang sengaja tidak dimigrasi:
+nsfw/spamtag/bug/secret). WA asli belum dites batch ini.
