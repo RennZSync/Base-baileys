@@ -2,11 +2,24 @@
 
 Lynna Ai by RennZSync, built on `@rennzsync/baileys`.
 
-Sebagian fitur/plugin dimigrasi dari RYO-YAMADA-MD- oleh Hilman
-(https://github.com/himanackerman/RYO-YAMADA-MD-), lisensi
-GPL-3.0-or-later. Teks lisensi lengkap di `LICENSE`. Kredit sumber
-dipertahankan; plugin hasil migrasi ditulis ulang mengikuti struktur
-Lynna Ai, detail di `docs/MIGRASI-RYO-YAMADA.md`.
+## Lisensi
+
+Repo ini memakai dua lisensi berdampingan, sesuai asal kodenya:
+
+- **MIT** (`LICENSE-MIT`) — kode asli RennZSync: struktur Lynna Ai,
+  `lib/ui/MessageBuilder.js`, integrasi `@rennzsync/baileys`, plugin dan
+  helper yang ditulis sendiri oleh RennZSync, serta penyesuaian
+  main.js/handler.js/config.js/index.js untuk Lynna Ai.
+  Copyright (c) 2026 RennZSync.
+- **GPL-3.0-or-later** (`LICENSE`) — bagian yang dimigrasi/diadaptasi dari
+  RYO-YAMADA-MD- oleh Hilman
+  (https://github.com/himanackerman/RYO-YAMADA-MD-). Kredit sumber
+  dipertahankan; plugin hasil migrasi ditulis ulang mengikuti struktur
+  Lynna Ai. Bagian ini tetap GPL, tidak ikut jadi MIT.
+
+Kalau repo ini didistribusikan sebagai satu kesatuan, distribusinya harus
+mematuhi GPL-3.0-or-later untuk bagian GPL di dalamnya, dan pemberitahuan
+copyright + lisensi MIT di atas tetap disertakan untuk bagian RennZSync.
 
 Fitur NSFW, spamtag, bug/crash/ban orang, dan secret tertanam dari
 sumber tidak dimigrasi.
