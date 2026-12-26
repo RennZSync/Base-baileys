@@ -107,7 +107,7 @@ Edit `config.js`:
 | Isi | Keterangan |
 |---|---|
 | `global.pairingNumber` | Nomor WA buat pairing code, placeholder `628xxxxxx` ganti nomor kamu di `config.js` |
-| `global.customPairingCode` | 8 karakter alfanumerik (`RENZSYNC`), atau `''` untuk random |
+| `global.pairingCode` | 8 karakter alfanumerik (`RENZSYNC`), atau `''` untuk random |
 | `global.owner` | `[['628xxxxxx', 'RennZSync', true]]` di `config.js` |
 | `global.prefix` | default `/^[./!#]/` |
 | `global.loginMethod` | `'pairing'` (default) atau `'qr'` |

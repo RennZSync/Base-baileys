@@ -14,8 +14,7 @@ global.Enums = {};
 
 /*============= MAIN INFO =============*/
 global.pairingNumber = '628xxxxxx';
-global.customPairingCode = 'RENZSYNC';
-global.pairingCode = global.customPairingCode;
+global.pairingCode = 'RENZSYNC';
 global.usePairingCode = true;
 global.owner = [['628xxxxxx', 'RennZSync', true]];
 global.mods = [];
@@ -26,7 +25,7 @@ global.autotyping = false;
 global.autorecording = false;
 global.autocorrect = false;
 global.backupGroup = '';
-global.pairing = { mode: 'code', number: global.pairingNumber, custom: global.customPairingCode };
+global.pairing = { mode: 'code', number: global.pairingNumber, custom: global.pairingCode };
 global.saluran = { debug: '', RennZSync: '120363432414660296@newsletter', backup: '' };
 global.qpix = true;
 global.tokenGH = '';

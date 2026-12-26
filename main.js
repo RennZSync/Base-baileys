@@ -121,7 +121,7 @@ function armPairing(sock) {
 			console.log(chalk.yellow('Isi global.pairingNumber di config.js dulu (sekarang masih 628xxxxxx).'));
 			return;
 		}
-		const rawCustom = String(global.customPairingCode || '').trim().toUpperCase();
+		const rawCustom = String(global.pairingCode || '').trim().toUpperCase();
 		const useCustom = /^[A-Z0-9]{8}$/.test(rawCustom);
 		console.log(chalk.bgWhite(chalk.blue('Generating pairing code...')));
 		sock.requestPairingCode(number, useCustom ? rawCustom : undefined)
