@@ -1,6 +1,10 @@
 # Lynna Ai — v3.4.0
 
-WhatsApp bot pakai `@rennzsync/baileys` **v10.10.5-rz20** (GitHub, belum publish npm),
+WhatsApp bot pakai `@rennzsync/baileys` **latest dari npm** (**v10.10.5-rz19**),
+biar panel yang memblokir install git (`EALLOWGIT`) tetap bisa `npm install`.
+Fitur rz20 (GitHub, belum publish npm) belum ikut di install panel ini —
+plugin yang butuh helper rz20 bisa error sampai rz20 publish ke npm
+atau lib-nya di-update manual dari GitHub lalu bot di-restart.
 154 plugin subfolder per kategori (`plugins/<kategori>/*.js`).
 By RennZSync.
 
