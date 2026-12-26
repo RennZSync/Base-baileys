@@ -118,7 +118,7 @@ function armPairing(sock) {
 		pairingAsked = true;
 		const number = String(global.pairingNumber || '').replace(/[^0-9]/g, '');
 		if (!number || String(global.pairingNumber).includes('x')) {
-			console.log(chalk.yellow('Isi global.pairingNumber di config.js / PAIRING_NUMBER di .env dulu (sekarang masih 628xxxxxx).'));
+			console.log(chalk.yellow('Isi global.pairingNumber di config.js dulu (sekarang masih 628xxxxxx).'));
 			return;
 		}
 		const rawCustom = String(global.customPairingCode || '').trim().toUpperCase();
