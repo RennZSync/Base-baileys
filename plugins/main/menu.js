@@ -6,14 +6,6 @@ import { createHash } from 'crypto'
 import { buildTypedNativeFlowButton, generateWAMessageFromContent, prepareWAMessageMedia } from '@rennzsync/baileys'
 
 const GIF_PATH = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../media/menu.mp4')
-const GIF_B64_PATH = GIF_PATH + '.b64'
-
-function ensureGifFile() {
-  if (fs.existsSync(GIF_PATH) || !fs.existsSync(GIF_B64_PATH)) return
-  fs.mkdirSync(path.dirname(GIF_PATH), { recursive: true })
-  fs.writeFileSync(GIF_PATH, Buffer.from(fs.readFileSync(GIF_B64_PATH, 'utf8').replace(/\s/g, ''), 'base64'))
-}
-ensureGifFile()
 const CHANNEL_URL = 'https://whatsapp.com/channel/0029VbCJ0B0K0IBlYlYJ0W3c'
 const LOCATION = {
   lat: -6.175392,
