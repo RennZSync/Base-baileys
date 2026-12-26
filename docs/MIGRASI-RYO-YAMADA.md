@@ -25,7 +25,7 @@ secret, dependency berat, atau API pihak ketiga yang belum jelas.
   diganti bawaan Node / yang sudah ada.
 - Ada file dengan pola secret-like (api key/token tertanam) di
   downloader/info/owner sumber. Itu tidak ikut; fitur sejenis
-  hanya masuk dengan key milik sendiri lewat `.env`.
+  hanya masuk dengan key milik sendiri di `config.js`.
 - Kategori nsfw, spamtag, dan fitur bug/crash/ban orang tidak
   dimigrasi.
 
@@ -75,8 +75,8 @@ gitclone, googledrive, instagram, igaudio, instatiktok, mediafire,
 pixiv, play, reddit, sfile, soundcloud, spotify, threads, tiktok,
 ttimg, ttmusic, twitter, videy, vimeo, wallpaper, ytmp3, ytmp4,
 ytpost. Scraper bersama `lib/scraper/downloader.js`: provider API
-publik nexray/faa bisa diganti lewat `.env` (`DL_API_NEXRAY`,
-`DL_API_FAA`, `DL_API_KEY` key sendiri, contoh `.env.example`),
+publik nexray/faa bisa diganti di `config.js` (`global.APIs`,
+`global.dlApiKey` key sendiri),
 direct scrape untuk tiktok (tikwm), gitclone (codeload GitHub),
 gdrive, mediafire, pixiv, sfile, videy, ytthumb. Secret tertanam
 sumber tidak ikut. Tampilan caption MD seragam + helper tombol

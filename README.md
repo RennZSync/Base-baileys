@@ -16,10 +16,9 @@ Node.js 20 ke atas.
   pairing code diminta setelah event `qr`, welcome/bye/promote/demote,
   anticall, quick test ffmpeg, plugin `.sc` info repo ini.
 - Nomor owner/pairing di repo placeholder `628xxxxxx`. Isi nomor kamu
-  sendiri di `config.js` atau `.env` (`PAIRING_NUMBER`, `OWNER_NUMBER`).
+  sendiri di `config.js` (`global.pairingNumber`, `global.owner`).
 - Secret/API key dari file sumber tidak dimasukkan; Pakasir/Telegram
-  dibaca dari `.env` (`PAKASIR_SLUG`, `PAKASIR_API_KEY`, `TG_TOKEN`),
-  contoh di `.env.example`.
+  diisi sendiri di `config.js` (`global.pakasir`, `global.tgToken`).
 - Kredit lisensi sumber tetap di `NOTICE.md` + `LICENSE`.
 
 ## Yang berubah di v3.3.0
@@ -107,9 +106,9 @@ Edit `config.js`:
 
 | Isi | Keterangan |
 |---|---|
-| `global.pairingNumber` | Nomor WA buat pairing code, placeholder `628xxxxxx` ganti nomor kamu / `PAIRING_NUMBER` di `.env` |
+| `global.pairingNumber` | Nomor WA buat pairing code, placeholder `628xxxxxx` ganti nomor kamu di `config.js` |
 | `global.customPairingCode` | 8 karakter alfanumerik (`RENZSYNC`), atau `''` untuk random |
-| `global.owner` | `[['628xxxxxx', 'RennZSync', true]]`, atau `OWNER_NUMBER` di `.env` |
+| `global.owner` | `[['628xxxxxx', 'RennZSync', true]]` di `config.js` |
 | `global.prefix` | default `/^[./!#]/` |
 | `global.loginMethod` | `'pairing'` (default) atau `'qr'` |
 | `global.reactDelete` | react 🗑️ hapus pesan bot, default `{ enabled: true, mode: 'owner' }` |
@@ -157,6 +156,6 @@ di-load rekursif dari `main.js`, termasuk hot-reload subfolder.
 
 - `plugins/info/ping-a2ui².js` nama aslinya memang pakai karakter `²`.
   Kalau mau dihapus, hapus filenya di folder `plugins/`.
-- `plugins/sticker/telestick.js` butuh `TG_TOKEN` di `.env`.
+- `plugins/sticker/telestick.js` butuh `global.tgToken` di `config.js`.
 - Bagian `lib/scraper` banyak yang memanggil API pihak ketiga; kalau ada
   yang mati, perbaikannya di file scraper masing-masing.
