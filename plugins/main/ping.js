@@ -3,8 +3,8 @@ const handler = async (m) => {
 	await m.reply(`🏓 Pong! ${Date.now() - start}ms`);
 };
 
-handler.help = ['ping'];
+handler.help = ['pingpong'];
 handler.tags = ['main'];
-handler.command = ['ping'];
+handler.command = ['pingpong'];
 
 export default handler;

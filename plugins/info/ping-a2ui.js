@@ -191,9 +191,9 @@ let handler = async (m, { conn }) => {
   })
 }
 
-handler.help = ['ping']
+handler.help = ['pinga2ui']
 handler.tags = ['info']
-handler.command = /^(ping|speed|os)$/i
+handler.command = /^(pinga2ui)$/i
 
 export default handler
 
