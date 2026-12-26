@@ -246,9 +246,9 @@ const handler = async (m, { conn, usedPrefix, command, isOwner, args }) => {
   await sendWidget(conn, m.chat, ui, btn, m)
 }
 
-handler.help = ['menu']
+handler.help = ['menua2ui']
 handler.tags = ['main']
-handler.command = /^(menu|help|\?)$/i
+handler.command = /^(menua2ui)$/i
 handler.exp = 1
 
 export default handler
