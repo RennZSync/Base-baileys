@@ -1,9 +1,9 @@
-# Migrasi fitur RYO YAMADA MD ke BaseBot
+# Migrasi fitur RYO YAMADA MD ke Lynna Ai
 
 Sumber: https://github.com/himanackerman/RYO-YAMADA-MD- (Hilman), lisensi
 GPL-3.0-or-later, dicek 2026-12-26 di commit `74d7552`. Kredit sumber
 dipertahankan di dokumen ini. Plugin yang masuk ditulis ulang bersih
-mengikuti struktur BaseBot, bukan copy mentah, supaya tidak membawa
+mengikuti struktur Lynna Ai, bukan copy mentah, supaya tidak membawa
 secret, dependency berat, atau API pihak ketiga yang belum jelas.
 
 ## Audit sumber
@@ -13,11 +13,11 @@ secret, dependency berat, atau API pihak ketiga yang belum jelas.
   anu 24, internet 20, anime 15, info 15, main 14, search 12,
   stalk 12, random 11, quotes 9, image 7, panel 6, sound 6,
   voice 5, audio 4, nsfw 3, quran 3, store 3.
-- Baileys sumber: `baileys ^7.2.4` + `baileys-voip`. BaseBot sudah
+- Baileys sumber: `baileys ^7.2.4` + `baileys-voip`. Lynna Ai sudah
   pakai `@rennzsync/baileys` rz20 dari GitHub (`github:RennZSync/baileys`),
   jadi import `baileys` di plugin sumber diganti `@rennzsync/baileys`
   saat migrasi, dan helper rz20 dipakai bila ada.
-- Dependency sumber yang belum ada di BaseBot antara lain
+- Dependency sumber yang belum ada di Lynna Ai antara lain
   `@bochilteam/scraper`, `@zenaveline/scraper`, `@napi-rs/canvas`,
   `brat-canvas`, `moment-timezone`, `similarity`, `yt-search`,
   `bing-translate-api`, `pdfkit`, `mongoose`, `lowdb`. Tidak
@@ -32,10 +32,10 @@ secret, dependency berat, atau API pihak ketiga yang belum jelas.
 ## Perbedaan struktur
 
 - Sumber: `plugins/<kategori>/<nama>.js`, import lib `../../lib/...`.
-- BaseBot: `plugins/<kategori>-<nama>.js` datar, loader membaca
+- Lynna Ai: `plugins/<kategori>-<nama>.js` datar, loader membaca
   folder `plugins/` saja. Nama file hasil migrasi mengikuti pola
-  BaseBot, tag kategori tetap di `handler.tags`.
-- Handler BaseBot: `plugin.all`/`plugin.before` dipanggil dengan
+  Lynna Ai, tag kategori tetap di `handler.tags`.
+- Handler Lynna Ai: `plugin.all`/`plugin.before` dipanggil dengan
   `this = conn`, extra berisi conn/args/text/command/usedPrefix/
   isOwner/isAdmin/isBotAdmin. Field `owner/group/admin/botAdmin/
   private` dihormati handler.
@@ -45,10 +45,10 @@ secret, dependency berat, atau API pihak ketiga yang belum jelas.
 1. Fun/quotes mandiri tanpa API dan tanpa dependency baru. (jalan)
 2. Tools teks/converter mandiri, lalu info/search yang API-nya jelas.
 3. Downloader per platform, satu-satu, scraper ditulis di
-   `lib/scraper/` BaseBot.
+   `lib/scraper/` Lynna Ai.
 4. Sticker/maker dengan sharp/ffmpeg yang sudah ada.
 5. Game dengan state terbatas, lalu RPG (butuh skema database
-   BaseBot, jangan bawa database sumber).
+   Lynna Ai, jangan bawa database sumber).
 6. Group/owner yang aman, AI dengan key sendiri, anime/internet.
 7. Panel/store/voice terakhir, dinilai per fitur.
 
@@ -62,7 +62,7 @@ Batch 2 (2026-12-26): loader rekursif subfolder `plugins/<kategori>/`
 (pola getPluginFiles + fs.watch recursive), LICENSE GPL-3.0-or-later +
 NOTICE kredit Hilman, pairing platform config (android/linux).
 55 plugin baru ditulis ulang bersih: tools 16, fun 5, quotes 6,
-game 20, random 8. Total plugin BaseBot 124. Sisa migrasi dari 641
+game 20, random 8. Total plugin Lynna Ai 124. Sisa migrasi dari 641
 sumber: sekitar 582 fitur (termasuk yang sengaja tidak dimigrasi:
 nsfw/spamtag/bug/secret). WA asli belum dites batch ini.
 

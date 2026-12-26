@@ -178,7 +178,7 @@ ${p} belum`
         } else if (sub === 'song') {
             const url = args.find(a => /^https?:/.test(a))
             if (!url) throw new Error(`contoh ${p} song <urlAudio>`)
-            await send({ song: { audio: { url }, artwork: { url: IMG }, title: 'Tes Song RennZSync', author: 'LYNNA', mimetype: 'audio/mpeg' } })
+            await send({ song: { audio: { url }, artwork: { url: IMG }, title: 'Tes Song RennZSync', author: 'Lynna Ai', mimetype: 'audio/mpeg' } })
             hasil = 'song terkirim'
         } else if (sub === 'music') {
             const embedded = need('makeEmbeddedMusic')({ songId: 'teswa-1', title: 'Tes Embedded Music', author: 'RennZSync' })
@@ -206,8 +206,8 @@ ${p} belum`
             hasil = 'live location terkirim'
         } else if (sub === 'kontak') {
             const phone = (args[0] || m.sender || '').replace(/\D/g, '')
-            if (!phone) throw new Error(`contoh ${p} kontak 628xxxx`)
-            await send(need('makeContactContent')({ name: 'RennZSync', phone, org: 'LYNNA' }))
+            if (!phone) throw new Error(`contoh ${p} kontak 628xxxxxx`)
+            await send(need('makeContactContent')({ name: 'RennZSync', phone, org: 'Lynna Ai' }))
             hasil = 'kontak terkirim'
         } else if (sub === 'react') {
             await need('sendReaction')(conn, m.chat, { key: qkey(), text: args[0] || '🔥' })

@@ -1,8 +1,9 @@
-console.log('🍃 Starting BaseBot...');
+console.log('🎀 Starting Lynna Ai...');
 
 import { Worker } from 'worker_threads';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import { watchFile, unwatchFile } from 'fs';
 import readline from 'readline';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -10,43 +11,65 @@ const rl = readline.createInterface(process.stdin, process.stdout);
 
 let worker = null;
 let running = false;
+let restartTimer = null;
 
 function start(file) {
 	if (running) return;
 	running = true;
 	const full = join(__dirname, file);
 
-	if (worker) {
-		worker.removeAllListeners('exit');
-		worker.terminate();
-	}
+	if (worker) { worker.removeAllListeners(); worker.terminate(); }
 	worker = new Worker(full);
+	if (restartTimer) {
+		clearTimeout(restartTimer);
+		restartTimer = null;
+	}
 
 	worker.on('message', (msg) => {
-		if (msg === 'restart') setTimeout(restart, 3000);
+		console.log('[MESSAGE]', msg);
+
+		if (msg === 'restart' || msg === 'reset') {
+			restart();
+		}
 	});
 
-	worker.on('error', (err) => {
-		console.error('❌ Worker error:', err);
-	});
+	worker.on('error', (err) => console.error('❌ Worker error:', err));
 
 	worker.on('exit', (code) => {
+		console.log('❗ Worker exited with code', code);
 		running = false;
 		if (code !== 0) {
-			console.log('❗ Worker keluar dengan code', code, '— restart dalam 60 detik...');
-			setTimeout(() => start(file), 60000);
+			restartTimer = setTimeout(
+				() => {
+					console.log('⏳ Auto restart...');
+					restart();
+				},
+				60 * 1000
+			);
 		}
+		if (!start.watching) { start.watching = true; watchFile(full, () => {
+			unwatchFile(full);
+			console.log('♻️ File updated → Restarting...');
+			start(file);
+		}); }
 	});
 
 	if (!rl.listenerCount('line')) {
 		rl.on('line', (line) => {
 			const cmd = line.trim().toLowerCase();
 			if (!cmd) return;
+
 			if (cmd === 'exit') {
+				console.log('⛔ Exiting...');
 				worker?.terminate();
 				process.exit(0);
 			}
-			if (cmd === 'restart') restart();
+			if (cmd === 'restart' || cmd === 'reset') {
+				console.log('🍃Restart...');
+				restart();
+			}
+
+			worker?.postMessage(cmd);
 		});
 	}
 }
@@ -54,11 +77,12 @@ function start(file) {
 function restart() {
 	if (worker) {
 		try {
-			worker.removeAllListeners('exit');
+			worker.removeAllListeners();
 			worker.terminate();
 		} catch {}
 	}
 	running = false;
+
 	start('main.js');
 }
 

@@ -91,7 +91,7 @@ const getThumbnail = async repo => {
     if (thumbnailCache.has(repo)) return thumbnailCache.get(repo)
     let thumbnail = null
     try {
-        const res = await fetch(`https://opengraph.githubassets.com/1/${repo}`, { headers: { 'User-Agent': 'LYNNA-ghwatch' } })
+        const res = await fetch(`https://opengraph.githubassets.com/1/${repo}`, { headers: { 'User-Agent': 'LynnaAi-ghwatch' } })
         if (res.ok) thumbnail = (await resizeJpeg(Buffer.from(await res.arrayBuffer()))).toString('base64')
     } catch {}
     thumbnailCache.set(repo, thumbnail)
@@ -117,7 +117,7 @@ const formatEvent = async (repo, event) => {
         let body = ''
         let files = ''
         try {
-            const res = await fetch(`https://api.github.com/repos/${repo}/commits/${head}`, { headers: { 'User-Agent': 'LYNNA-ghwatch', Accept: 'application/vnd.github+json' } })
+            const res = await fetch(`https://api.github.com/repos/${repo}/commits/${head}`, { headers: { 'User-Agent': 'LynnaAi-ghwatch', Accept: 'application/vnd.github+json' } })
             if (res.ok) {
                 const commit = await res.json()
                 message = commit.commit.message.split('\n')[0]
@@ -148,7 +148,7 @@ const formatEvent = async (repo, event) => {
 }
 
 const checkWatch = async (conn, watch) => {
-    const headers = { 'User-Agent': 'LYNNA-ghwatch', Accept: 'application/vnd.github+json' }
+    const headers = { 'User-Agent': 'LynnaAi-ghwatch', Accept: 'application/vnd.github+json' }
     if (watch.etag) headers['If-None-Match'] = watch.etag
     const res = await fetch(`https://api.github.com/repos/${watch.repo}/events?per_page=30`, { headers })
     watch.lastCheck = Date.now()

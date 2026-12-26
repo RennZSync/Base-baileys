@@ -1,7 +1,7 @@
 {
-  "name": "basebot",
-  "version": "3.3.0",
-  "description": "BaseBot \u2014 Base WhatsApp bot built on @rennzsync/baileys v10.10.5-rz20 by RennZSync & Lynna",
+  "name": "lynna-ai",
+  "version": "3.4.0",
+  "description": "Lynna Ai \u2014 WhatsApp bot built on @rennzsync/baileys v10.10.5-rz20 by RennZSync",
   "type": "module",
   "main": "index.js",
   "engines": {

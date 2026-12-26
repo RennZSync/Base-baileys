@@ -1,11 +1,26 @@
-# BaseBot — v3.3.0
+# Lynna Ai — v3.4.0
 
-Base WhatsApp bot pakai `@rennzsync/baileys` **v10.10.5-rz20** (GitHub, belum publish npm), dengan plugin
-dari repo `RennZSync/plugins` sudah digabung dan disesuaikan.
-Dulu bernama Base-baileys / RennZ Base Bot, sekarang **BaseBot**.
-By RennZSync & Lynna.
+WhatsApp bot pakai `@rennzsync/baileys` **v10.10.5-rz20** (GitHub, belum publish npm),
+154 plugin subfolder per kategori (`plugins/<kategori>/*.js`).
+By RennZSync.
 
-Node.js 20 ke atas (dites di Node 20.20.2).
+Node.js 20 ke atas.
+
+## Yang berubah di v3.4.0
+
+- Branding semua **Lynna Ai**: package `lynna-ai`, `global.namebot`,
+  banner start, menu, README.
+- `main.js`/`handler.js`/`config.js`/`index.js` memakai file upload
+  pemilik repo sebagai dasar, disesuaikan ke `@rennzsync/baileys` rz20:
+  loader plugin rekursif subfolder, browser `Browsers.ubuntu('Edge')`,
+  pairing code diminta setelah event `qr`, welcome/bye/promote/demote,
+  anticall, quick test ffmpeg, plugin `.sc` info repo ini.
+- Nomor owner/pairing di repo placeholder `628xxxxxx`. Isi nomor kamu
+  sendiri di `config.js` atau `.env` (`PAIRING_NUMBER`, `OWNER_NUMBER`).
+- Secret/API key dari file sumber tidak dimasukkan; Pakasir/Telegram
+  dibaca dari `.env` (`PAKASIR_SLUG`, `PAKASIR_API_KEY`, `TG_TOKEN`),
+  contoh di `.env.example`.
+- Kredit lisensi sumber tetap di `NOTICE.md` + `LICENSE`.
 
 ## Yang berubah di v3.3.0
 
@@ -18,7 +33,7 @@ Node.js 20 ke atas (dites di Node 20.20.2).
   (`conn.wa`, ikut socket baru setelah reconnect).
 - `handler.js` sekarang menjalankan `plugin.all` dan `plugin.before`
   (ghwatch, audiosticker, quoted newsletter/status jadi benar-benar jalan).
-- Plugin contoh `plugins/tools-wa.js`: `.locreq`, `.jadwal`, `.usernamekey`,
+- Plugin contoh `plugins/tools/wa.js`: `.locreq`, `.jadwal`, `.usernamekey`,
   `.tema2027`, `.button`, `.rich`, `.chtext`, `.chmedia`, `.chfetch`,
   `.chviewed`, `.cekakun`, `.soundsticker`, `.gifsticker`, `.favsticker`.
   Isi `global.newsletterChannel` di `config.js` kalau mau channel default.
@@ -41,8 +56,8 @@ Node.js 20 ke atas (dites di Node 20.20.2).
 
 ## Yang berubah di v3.1.0
 
-- Rename proyek: **Base-baileys → BaseBot** (package `basebot`, nama bot
-  default `BaseBot`, banner start BaseBot).
+- Rename proyek: **Base-baileys → Lynna Ai** (package `lynna-ai`, nama bot
+  default `Lynna Ai`, banner start Lynna Ai).
 - Dependency `@rennzsync/baileys` naik dari `10.10.5-rz03` ke
   **`10.10.5-rz12`**: registry typename GenAI hasil bedah APK WA 2.27.1.71,
   helper wa-features, perbaikan ketahanan VoIP (timeout/retry/engine
@@ -92,12 +107,11 @@ Edit `config.js`:
 
 | Isi | Keterangan |
 |---|---|
-| `global.pairingNumber` | Nomor WA buat pairing code, format 628xxxx |
+| `global.pairingNumber` | Nomor WA buat pairing code, placeholder `628xxxxxx` ganti nomor kamu / `PAIRING_NUMBER` di `.env` |
 | `global.customPairingCode` | 8 karakter alfanumerik (`RENZSYNC`), atau `''` untuk random |
-| `global.owner` | `[['628xxxx', 'Nama', true]]` |
+| `global.owner` | `[['628xxxxxx', 'RennZSync', true]]`, atau `OWNER_NUMBER` di `.env` |
 | `global.prefix` | default `/^[./!#]/` |
 | `global.loginMethod` | `'pairing'` (default) atau `'qr'` |
-| `global.antibug` | setelan AnchorGuard, default `enabled: false` |
 | `global.reactDelete` | react 🗑️ hapus pesan bot, default `{ enabled: true, mode: 'owner' }` |
 | `global.tgToken` | token bot Telegram, hanya kalau pakai `sticker-telestick` |
 
@@ -115,7 +129,7 @@ Bot beneran jalan di `main.js`.
 
 ```
 .
-├── config.js              owner, prefix, nama bot, antibug, loginMethod
+├── config.js              owner, prefix, nama bot Lynna Ai, loginMethod
 ├── index.js               launcher (worker + auto-restart)
 ├── main.js                koneksi baileys, load plugin, database sqlite
 ├── handler.js             dispatch command ke plugin
@@ -130,30 +144,19 @@ Bot beneran jalan di `main.js`.
 │   ├── ui/                a2ui (+ MessageBuilder kompat)
 │   ├── scraper/           29 scraper (tiktok, spotify, ig, yt, dll)
 │   └── store/             penyimpanan pesan
-└── plugins/               59 plugin (main, owner, info, search, sticker, tools, dll)
+└── plugins/               154 plugin subfolder per kategori
 ```
 
-## Plugin dari repo `plugins`
+## Plugin
 
-Nama file diberi awalan folder asalnya, mis. `pluginns/tools/morse.js`
-jadi `plugins/tools-morse.js`. Ini karena loader base hanya memindai
-`plugins/*.js` satu tingkat, tanpa subfolder.
-
-| Kelompok | Plugin |
-|---|---|
-| main | `main-menu-a2ui`, `main-creator` |
-| info | `info-uptime`, `info-speedtest`, `info-cekwa`, `info-ping-a2ui` |
-| group | `group-tagall-hide`, `group-tema`, `group-fullpp`, `group-label_bot` |
-| search / downloader | `search-tiktok`, `search-ytplay`, `downloader-pindl`, `downloader-pindl2` |
-| sticker | `sticker-sticker`, `sticker-audiosticker`, `sticker-telestick` |
-| tools | `tools-scrape`, `tools-rvo`, `tools-swgc`, `tools-swgcv2`, `tools-morse`, `tools-alert`, `tools-cdnwa`, `tools-cekjid`, `tools-izen`, `tools-cfotolive`, `tools-whatmusic`, `tools-typogaleri2` |
-| owner | `owner-anchorguard`, `owner-dmsg`, `owner-fakemsg`, `owner-faketag`, `owner-savecanvas`, `owner-EventNotif`, `owner-EventNotif2`, `owner-deploy_vercel`, `owner-kudetakick` |
-| lain-lain | `stalker-igstalk`, `game-gameall`, `image-pixelart`, `core-quotedstatus`, `core-quotednewsletter`, `others-tmte2` |
+Plugin ada di `plugins/<kategori>/*.js` (downloader, fun, game, group,
+info, main, owner, quotes, random, search, sticker, tools, dll) dan
+di-load rekursif dari `main.js`, termasuk hot-reload subfolder.
 
 ## Catatan
 
-- `plugins/info-ping-a2ui².js` nama aslinya memang pakai karakter `²`.
+- `plugins/info/ping-a2ui².js` nama aslinya memang pakai karakter `²`.
   Kalau mau dihapus, hapus filenya di folder `plugins/`.
-- `sticker-telestick` butuh `global.tgToken` diisi dulu.
+- `plugins/sticker/telestick.js` butuh `TG_TOKEN` di `.env`.
 - Bagian `lib/scraper` banyak yang memanggil API pihak ketiga; kalau ada
   yang mati, perbaikannya di file scraper masing-masing.

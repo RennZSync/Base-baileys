@@ -27,7 +27,7 @@ let handler = async (m, {
   if (!targetNumber) {
     return m.reply(
       `Masukkan nomor WhatsApp-nya dulu ya kawaii-chan~ 🌸\n\n` +
-      `Contoh:\n${usedPrefix + command} 628xxxxxxxxxx\n\n` +
+      `Contoh:\n${usedPrefix + command} 628xxxxxx\n\n` +
       `Atau reply pesan orangnya terus ketik *${usedPrefix + command}*`
     )
   }

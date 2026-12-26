@@ -1,7 +1,7 @@
 import { readFileSync } from 'fs'
 import { AIRich } from '../../lib/ui/MessageBuilder.js'
 
-const OWNER_JID = '628xxxxxxxxx@s.whatsapp.net'
+const OWNER_JID = '628xxxxxx@s.whatsapp.net'
 const THUMB = new URL('../../media/thumbnail.jpg', import.meta.url)
 
 let handler = async (m, { conn }) => {

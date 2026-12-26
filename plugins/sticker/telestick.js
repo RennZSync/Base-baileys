@@ -1,6 +1,6 @@
 /*
  * Fitur : Telegram Sticker Pack -> WA Native Sticker Pack
- * Type  : Plugins ESM (LYNNA AI)
+ * Type  : Plugins ESM (Lynna Ai)
  * Path  : plugins/sticker/sticketele.js
  * Note  : butuh `sharp` (npm i sharp). jszip, fluent-ffmpeg & node-webpmux sudah ada.
  *         Tambahkan di config.js:  global.tgToken = 'TOKEN_BOT_TELEGRAM'
@@ -218,8 +218,8 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 	if (!token) throw '❌ global.tgToken belum diisi di config.js';
 
 	let [packInput, authorInput] = text.split('|').map((v) => v?.trim());
-	const customAuthor = authorInput || global.author || 'LYNNA AI';
-	const basePackName = global.namebot || 'LYNNA AI';
+	const customAuthor = authorInput || global.author || 'Lynna Ai';
+	const basePackName = global.namebot || 'Lynna Ai';
 
 	const match = packInput.match(/(?:t\.me\/addstickers\/)?([a-zA-Z0-9_]+)\/?$/i);
 	const packName = match?.[1];

@@ -34,7 +34,7 @@ let handler = async (m, { conn, command, text, args, isOwner }) => {
     }
     if (command === 'button') {
         return wa.button(conn)
-            .setTitle(global.namebot || 'BaseBot')
+            .setTitle(global.namebot || 'Lynna Ai')
             .setBody(text || 'Contoh Button builder @rennzsync/baileys rz20')
             .addReply('Menu', '.menu')
             .addCopy('Salin kode', 'RENZSYNC')

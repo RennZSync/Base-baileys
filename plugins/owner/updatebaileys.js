@@ -30,7 +30,7 @@ async function latestSha() {
         if (/^[0-9a-f]{40}$/.test(sha)) return sha
     } catch {}
     const res = await fetch(`https://api.github.com/repos/${REPO}/commits/HEAD`, {
-        headers: { accept: 'application/vnd.github.sha', 'user-agent': 'lynna-bot' },
+        headers: { accept: 'application/vnd.github.sha', 'user-agent': 'lynna-ai' },
         signal: AbortSignal.timeout(30000)
     })
     if (!res.ok) throw new Error(`GitHub HTTP ${res.status}`)

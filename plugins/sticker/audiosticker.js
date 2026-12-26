@@ -216,7 +216,7 @@ async function uploadToServer(conn, buffer, {
 }
 
 async function sendCustomStickerPack(conn, m, pack, packName = '𝐋𝐘𝐍𝐍𝐀 𝐀𝐈',
-  packDescription = 'Stiker pack ini di buat menggunakan lynna MD', publisher) {
+  packDescription = 'Stiker pack ini di buat menggunakan Lynna Ai', publisher) {
   const zip = new JSZip()
   const stickersMetadata = []
   const hydrated = pack.map(item => ({

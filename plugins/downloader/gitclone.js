@@ -9,7 +9,7 @@ let handler = makeDownloader({
     if (!match) throw new Error('format harus github.com/owner/repo')
     const [, owner, repo] = match
     const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
-      headers: { accept: 'application/vnd.github+json', 'user-agent': 'BaseBot' },
+      headers: { accept: 'application/vnd.github+json', 'user-agent': 'Lynna Ai' },
       signal: AbortSignal.timeout(30000)
     })
     if (!res.ok) throw new Error('repo tidak ditemukan / private')
