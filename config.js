@@ -1,7 +1,7 @@
 import { watchFile, unwatchFile } from 'fs';
 import chalk from 'chalk';
 import { fileURLToPath } from 'url';
-import { Button, ButtonV2, Carousel, AIRich, Toolkit, Typenames, MessageBuilder } from './lib/ui/MessageBuilder.js';
+import { Button, ButtonV2, Carousel, AIRich, Toolkit, Typenames, BaseBuilder, Enums } from './lib/ui/MessageBuilder.js';
 
 global.Button = Button;
 global.ButtonV2 = ButtonV2;
@@ -9,8 +9,8 @@ global.Carousel = Carousel;
 global.AIRich = AIRich;
 global.Toolkit = Toolkit;
 global.Typenames = Typenames;
-global.BaseBuilder = MessageBuilder;
-global.Enums = {};
+global.BaseBuilder = BaseBuilder;
+global.Enums = Enums;
 
 /*============= MAIN INFO =============*/
 global.pairingNumber = '628xxxxxx';
