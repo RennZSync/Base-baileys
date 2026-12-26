@@ -3,7 +3,8 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import NodeCache from '@cacheable/node-cache'
 import { createHash } from 'crypto'
-import { buildTypedNativeFlowButton, generateWAMessageFromContent, prepareWAMessageMedia } from '@rennzsync/baileys'
+import { generateWAMessageFromContent, prepareWAMessageMedia } from '@rennzsync/baileys'
+import { buildTypedNativeFlowButton, nativeFlowAdditionalNodes } from '../../lib/native-flow-button.js'
 
 const GIF_PATH = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../media/menu.mp4')
 const CHANNEL_URL = 'https://whatsapp.com/channel/0029VbCJ0B0K0IBlYlYJ0W3c'
@@ -154,7 +155,7 @@ async function sendInteractive(conn, m, { title, subtitle, bodyText, footerText,
     userJid: conn.user?.id || conn.user?.jid,
     quoted: m
   })
-  await conn.relayMessage(m.chat, msg.message, { messageId: msg.key.id })
+  await conn.relayMessage(m.chat, msg.message, { messageId: msg.key.id, additionalNodes: nativeFlowAdditionalNodes })
 }
 
 const handler = async (m, { conn, usedPrefix: _p, command, isOwner, args }) => {

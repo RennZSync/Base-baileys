@@ -285,7 +285,7 @@ export async function handler(chatUpdate) {
 		try {
 			await (await import('./lib/print.js')).default(m, this);
 		} catch (e) {
-			console.log(m, m.quoted, e);
+			console.error(chalk.red('[print]'), e?.message || e);
 		}
 		if (global.db.data.settings[this.user.jid]?.autoread) await this.readMessages([m.key]).catch(() => {});
 	}
