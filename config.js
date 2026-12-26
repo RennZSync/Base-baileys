@@ -1,6 +1,16 @@
 import { watchFile, unwatchFile } from 'fs';
 import chalk from 'chalk';
 import { fileURLToPath } from 'url';
+import { Button, ButtonV2, Carousel, AIRich, Toolkit, Typenames, MessageBuilder } from './lib/ui/MessageBuilder.js';
+
+global.Button = Button;
+global.ButtonV2 = ButtonV2;
+global.Carousel = Carousel;
+global.AIRich = AIRich;
+global.Toolkit = Toolkit;
+global.Typenames = Typenames;
+global.BaseBuilder = MessageBuilder;
+global.Enums = {};
 
 /*============= MAIN INFO =============*/
 global.pairingNumber = '628xxxxxx';
@@ -18,6 +28,10 @@ global.autotyping = false;
 global.autorecording = false;
 global.autocorrect = false;
 global.backupGroup = '';
+global.pairing = { mode: 'code', number: '628xxxxxx', custom: 'RENZSYNC' };
+global.saluran = { debug: '', RennZSync: '120363432414660296@newsletter', backup: '' };
+global.qpix = true;
+global.tokenGH = '';
 
 global.namebot = 'Lynna Ai';
 global.author = 'RennZSync';
@@ -71,12 +85,26 @@ global.pairingPlatform = 'linux';
 /*============= API =============*/
 global.APIs = {
 	faa: 'https://api-faa.my.id',
+	lol: 'https://api.lolhuman.xyz',
+	deline: 'https://api.deline.web.id',
+	ferdev: 'https://api.ferdev.my.id',
+	theresav: 'https://api.blckrose.my.id',
 	nexray: 'https://api.nexray.eu.cc',
+	fgsi: 'https://fgsi.dpdns.org/api',
+	exsalapi: 'https://api.exsala.app',
 	kyzzz: 'https://api.kyzzz.eu.cc',
+	cuki: 'https://api.cuki.biz.id',
 	xrina: 'https://apiii-xrina.my.id',
 };
 global.APIKeys = {
+	'https://api.lolhuman.xyz': '',
+	'https://api.deline.web.id': '',
+	'https://api.ferdev.my.id': '',
+	'https://api.blckrose.my.id': '',
+	'https://fgsi.dpdns.org/api': '',
+	'https://api.exsala.app': '',
 	'https://api.kyzzz.eu.cc': '',
+	'https://api.cuki.biz.id': '',
 };
 global.apikey = '';
 global.dlApiKey = '';
